@@ -1,0 +1,13 @@
+# Dépendances du projet (phases 0 à 6 et interface).
+# Les embeddings (sentence-transformers + PyTorch) seront ajoutés en phase 7
+# dans un fichier séparé : requirements-embeddings.txt
+
+nltk>=3.9
+scikit-learn>=1.3
+numpy>=1.24
+streamlit>=1.30
+pytest>=7.4
+
+# Installe notre propre package (dossier src/) en mode « éditable » :
+# permet d'écrire `from faq_chatbot import ...` depuis les tests et l'interface.
+-e .

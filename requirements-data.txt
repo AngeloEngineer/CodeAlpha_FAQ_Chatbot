@@ -1,0 +1,6 @@
+# Dépendances pour télécharger et profiler les données (phase 1).
+# Installation :  pip install -r requirements-data.txt
+-r requirements.txt
+pandas>=2.0
+datasets>=2.19
+huggingface_hub>=0.23

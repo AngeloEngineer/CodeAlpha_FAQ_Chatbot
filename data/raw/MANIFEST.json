@@ -1,0 +1,90 @@
+{
+  "datasets": [],
+  "python": "3.12.3",
+  "sources": {
+    "cough": {
+      "citation": "Zhang, Sun, Yue, Lin, Sun. EMNLP 2021. arXiv:2010.12800",
+      "commit": "c6689b90757df3e0d1ae226044c79f50ac4f38ce",
+      "files": [
+        {
+          "bytes": 19085392,
+          "file": "FAQ_Bank_eval.csv",
+          "sha256": "6cc3418f70f24cc4aadc6194fb021f522a23c082ca5b41b0eb24524f82c0fff6",
+          "source_url": "https://raw.githubusercontent.com/sunlab-osu/covid-faq/c6689b90757df3e0d1ae226044c79f50ac4f38ce/data/FAQ_Bank_eval.csv"
+        },
+        {
+          "bytes": 47595461,
+          "file": "FAQ_Bank.csv",
+          "sha256": "7767185b950de6aa57433117a97aa2f35b045487a4ae38eb2b4372580c52b5d8",
+          "source_url": "https://raw.githubusercontent.com/sunlab-osu/covid-faq/c6689b90757df3e0d1ae226044c79f50ac4f38ce/data/FAQ_Bank.csv"
+        },
+        {
+          "bytes": 97238,
+          "file": "User_Query_Bank.csv",
+          "sha256": "e9b60751edc511f5d6c21eee801e6b335bd0632dd06af99ca38b967a1f8ce023",
+          "source_url": "https://raw.githubusercontent.com/sunlab-osu/covid-faq/c6689b90757df3e0d1ae226044c79f50ac4f38ce/data/User_Query_Bank.csv"
+        },
+        {
+          "bytes": 4623203,
+          "file": "Annotated_Relevance_Set.csv",
+          "sha256": "9ff7dc2107d3e210f786a1f3b2fb335a8c19f387164dcca069a68b5c8109ee9b",
+          "source_url": "https://raw.githubusercontent.com/sunlab-osu/covid-faq/c6689b90757df3e0d1ae226044c79f50ac4f38ce/data/Annotated_Relevance_Set.csv"
+        },
+        {
+          "bytes": 5657,
+          "file": "List_of_websites.txt",
+          "sha256": "f426a5722cbfffc148ecca2c6c896b81296442bff8bd419a063ae00188ea52ef",
+          "source_url": "https://raw.githubusercontent.com/sunlab-osu/covid-faq/c6689b90757df3e0d1ae226044c79f50ac4f38ce/List_of_websites.txt"
+        },
+        {
+          "bytes": 20844,
+          "file": "LICENCE.md",
+          "sha256": "58032a8173195237068ab02d429948bc3233d8e6858d1b9ddfdc47e3bbc3d847",
+          "source_url": "https://raw.githubusercontent.com/sunlab-osu/covid-faq/c6689b90757df3e0d1ae226044c79f50ac4f38ce/LICENCE.md"
+        }
+      ],
+      "license": "CC BY-NC-SA 4.0 - research and education only; attribution to the source websites",
+      "name": "COUGH: A Challenge Dataset and Models for COVID-19 FAQ Retrieval",
+      "repository": "https://github.com/sunlab-osu/covid-faq"
+    },
+    "webfaq": {
+      "citation": "Dinzinger, Caspari, Ghosh Dastidar, Mitrovic, Granitzer. WebFAQ. arXiv:2502.20936 (2025)",
+      "config": "eng",
+      "files": [
+        {
+          "bytes": 241274,
+          "file": "webfaq_oos_sample.jsonl",
+          "sha256": "1aa1653507d1870fe34f2f4f2cdf72121d1cb7a4ab7918d44a73f08880b644d5",
+          "source_url": "https://huggingface.co/datasets/PaDaS-Lab/webfaq"
+        }
+      ],
+      "hf_revision": "692dd5d911a9f0172215e82e5fa1fb1fc2cc9c6e",
+      "license": "CC BY 4.0 for the collection; the original texts belong to the source websites",
+      "name": "WebFAQ Q&A Dataset (English subset)",
+      "repository": "https://huggingface.co/datasets/PaDaS-Lab/webfaq",
+      "sampling": {
+        "accepted": {
+          "general": 1000,
+          "institutional": 55
+        },
+        "distinct_origins": 326,
+        "max_per_origin": 5,
+        "rejected": {
+          "duplicate_question": 1479,
+          "general_pool_full": 332427,
+          "health_or_covid_related": 2292,
+          "not_a_clean_english_question": 53050,
+          "origin_cap_reached": 9697
+        },
+        "scanned": 400000,
+        "targets": {
+          "general": 1000,
+          "institutional": 1000
+        }
+      },
+      "seed": 42,
+      "split": "default"
+    }
+  },
+  "updated_utc": "2026-12-12T18:56:26+00:00"
+}

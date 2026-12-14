@@ -1,0 +1,12 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "faq-chatbot"
+version = "0.1.0"
+description = "Chatbot FAQ pour le projet CodeAlpha"
+requires-python = ">=3.10"
+
+[tool.setuptools.packages.find]
+where = ["src"]

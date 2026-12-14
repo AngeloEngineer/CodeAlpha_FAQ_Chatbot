@@ -1,0 +1,27 @@
+# Virtual environments
+.ca_project*/
+.ca_project2/
+venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Raw datasets, except the manifest
+data/raw/*
+!data/raw/MANIFEST.json
+
+# Generated reports
+reports/
+.cache/
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+# Local development artifacts are intentionally ignored.
+

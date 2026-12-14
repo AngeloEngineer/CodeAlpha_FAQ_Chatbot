@@ -31,13 +31,7 @@ On Windows PowerShell, activate the environment with:
 .venv\Scripts\Activate.ps1
 ```
 
-The default hybrid matcher also requires `sentence-transformers`. That dependency is not currently listed in `requirements.txt`, so install it separately to run the full assistant:
-
-```bash
-python -m pip install sentence-transformers
-```
-
-Prepare the NLTK resources used for tokenization, stop-word removal, and lemmatization:
+The hybrid matcher and its `sentence-transformers` dependency are included in `requirements.txt`. Prepare the NLTK resources used for tokenization, stop-word removal, and lemmatization:
 
 ```bash
 python scripts/bootstrap_nltk.py
@@ -88,7 +82,7 @@ Or use the terminal interface:
 python -m faq_chatbot.chatbot
 ```
 
-The first embedding-model load may take a minute or two and requires an internet connection. Streamlit caches the engine for the current server process. Conversation history is kept in browser-session state only and is cleared when that session is reset.
+The Streamlit app downloads the single required COUGH FAQ CSV from the pinned manifest entry when it is missing, then verifies its SHA-256 checksum. It also downloads missing NLTK resources on first startup. The first embedding-model load may take a minute or two and requires an internet connection. Streamlit caches the engine for the current server process. Conversation history is kept in browser-session state only and is cleared when that session is reset.
 
 ## Working With the Project
 

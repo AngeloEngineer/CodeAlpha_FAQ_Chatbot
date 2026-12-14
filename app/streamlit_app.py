@@ -8,6 +8,7 @@ import streamlit as st
 
 from faq_chatbot import chatbot, config
 from faq_chatbot.conversations import ConversationStore
+from faq_chatbot.provenance import DataIntegrityError, download_file, read_manifest, sha256_file
 from faq_chatbot.ui.components import (
     html_status_bar,
     render_header,
@@ -42,7 +43,55 @@ st.session_state.history = conversation_store.active.history
 @st.cache_resource(show_spinner="Loading the FAQ knowledge base. The first load may take one to two minutes.")
 def get_engine():
     """Create and cache the default FAQ search engine."""
+    ensure_faq_dataset()
+    ensure_nltk_resources()
     return chatbot.build_default_engine()
+
+
+def ensure_faq_dataset() -> None:
+    """Download and verify the one COUGH file required by the live assistant."""
+    data_path = config.RAW_DIR / "cough" / "FAQ_Bank_eval.csv"
+    manifest = read_manifest(config.MANIFEST_PATH)
+    cough = manifest.get("sources", {}).get("cough", {})
+    record = next(
+        (item for item in cough.get("files", []) if item.get("file") == data_path.name),
+        None,
+    )
+    if record is None or not record.get("source_url") or not record.get("sha256"):
+        raise DataIntegrityError(
+            "The COUGH FAQ file has no source URL or checksum in the data manifest."
+        )
+
+    if not data_path.is_file():
+        download_file(record["source_url"], data_path)
+    if sha256_file(data_path) != record["sha256"]:
+        raise DataIntegrityError(
+            f"Checksum mismatch for {data_path.name}; remove the file and retry."
+        )
+
+
+def ensure_nltk_resources() -> None:
+    """Download the NLTK resources required for FAQ preprocessing when missing."""
+    import nltk
+
+    resources = (
+        ("punkt_tab", "tokenizers/punkt_tab"),
+        ("stopwords", "corpora/stopwords"),
+        ("wordnet", "corpora/wordnet"),
+        ("averaged_perceptron_tagger_eng", "taggers/averaged_perceptron_tagger_eng"),
+    )
+    for package, resource_path in resources:
+        try:
+            nltk.data.find(resource_path)
+        except LookupError:
+            if not nltk.download(package, quiet=True):
+                raise RuntimeError(f"Could not download required NLTK resource: {package}.")
+            try:
+                nltk.data.find(resource_path)
+            except LookupError as exc:
+                raise RuntimeError(
+                    f"NLTK resource was not available after download: {package}."
+                ) from exc
 
 
 def queue_question(question: str) -> None:

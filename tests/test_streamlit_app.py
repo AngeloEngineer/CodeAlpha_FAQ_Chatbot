@@ -5,6 +5,7 @@ from __future__ import annotations
 from pathlib import Path
 
 import pytest
+import nltk
 import streamlit as st
 from streamlit.testing.v1 import AppTest
 
@@ -83,6 +84,32 @@ def test_app_starts_without_exception(monkeypatch: pytest.MonkeyPatch):
 
     assert not app.exception
     assert "Ask the FAQ" in " ".join(element.value for element in app.markdown)
+
+
+def test_missing_nltk_resources_download_to_searchable_directory(monkeypatch: pytest.MonkeyPatch):
+    find_calls: dict[str, int] = {}
+    downloads: list[tuple[str, str]] = []
+
+    def find_resource(resource_path: str) -> str:
+        find_calls[resource_path] = find_calls.get(resource_path, 0) + 1
+        if find_calls[resource_path] == 1:
+            raise LookupError(resource_path)
+        return resource_path
+
+    def download_resource(package: str, *, download_dir: str, quiet: bool) -> bool:
+        downloads.append((package, download_dir))
+        return True
+
+    monkeypatch.setattr(nltk.data, "find", find_resource)
+    monkeypatch.setattr(nltk, "download", download_resource)
+
+    app = run_app(monkeypatch)
+
+    expected_directory = str(Path.home() / "nltk_data")
+    assert not app.exception
+    assert len(downloads) == 4
+    assert all(directory == expected_directory for _, directory in downloads)
+    assert expected_directory in nltk.data.path
 
 
 def test_submitted_question_shows_answer_and_source(monkeypatch: pytest.MonkeyPatch):

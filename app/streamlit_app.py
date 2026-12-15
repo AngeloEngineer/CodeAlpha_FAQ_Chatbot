@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+from pathlib import Path
 
 import streamlit as st
 
@@ -74,6 +75,11 @@ def ensure_nltk_resources() -> None:
     """Download the NLTK resources required for FAQ preprocessing when missing."""
     import nltk
 
+    nltk_data_dir = Path.home() / "nltk_data"
+    nltk_data_dir.mkdir(parents=True, exist_ok=True)
+    if str(nltk_data_dir) not in nltk.data.path:
+        nltk.data.path.insert(0, str(nltk_data_dir))
+
     resources = (
         ("punkt_tab", "tokenizers/punkt_tab"),
         ("stopwords", "corpora/stopwords"),
@@ -84,7 +90,7 @@ def ensure_nltk_resources() -> None:
         try:
             nltk.data.find(resource_path)
         except LookupError:
-            if not nltk.download(package, quiet=True):
+            if not nltk.download(package, download_dir=str(nltk_data_dir), quiet=True):
                 raise RuntimeError(f"Could not download required NLTK resource: {package}.")
             try:
                 nltk.data.find(resource_path)
